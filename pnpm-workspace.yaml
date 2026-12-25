@@ -23,6 +23,8 @@ minimumReleaseAgeExclude:
 # `vite` binary, TanStack Start's dev SSR handler never registered and every route returned 404.
 overrides:
   serialize-javascript: ^7.0.3
+  # sockjs (webpack-dev-server) pins an older websocket-driver with DoS and corruption advisories.
+  'sockjs>websocket-driver': ^0.8.3
   source-map-js: ^1.2.2
   tinypool: ^2.1.2
   vite: 8.4.5
