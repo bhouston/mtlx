@@ -228,8 +228,10 @@ export const paste: Command = {
   state: whenEditable,
   run: async ({ session, snapshot, at }) => {
     const data = JSON.parse(await navigator.clipboard.readText()) as { type?: string; nodes?: MaterialXElement[] };
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- clipboard JSON can be null
     if (data?.type !== MATERIALX_CLIPBOARD_TYPE || !Array.isArray(data.nodes))
       throw new Error('Clipboard does not hold MaterialX nodes.');
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- clipboard entries are unvalidated JSON
     const placed = data.nodes.filter((node) => node?.attributes?.xpos !== undefined);
     const origin = {
       x: Math.min(...placed.map((node) => Number(node.attributes.xpos))),
@@ -307,7 +309,7 @@ export const disconnect: Command = {
     const graph = session.graph(snapshot.scope);
     if (wire.side === 'input') return graph.disconnectInput(wire.node, wire.name);
     session.transaction('Disconnect inputs', () => {
-      for (const edge of outgoing) graph.disconnectInput(edge.target, edge.targetHandle ?? 'in');
+      for (const edge of outgoing) graph.disconnectInput(edge.target, edge.targetHandle);
     });
   },
 };

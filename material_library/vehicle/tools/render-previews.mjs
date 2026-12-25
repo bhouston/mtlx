@@ -16,6 +16,7 @@ try {
   gpu = await page.evaluate(async () => {
     const gl = document.createElement('canvas').getContext('webgl2');
     const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is absent without WebGPU
     const adapter = await navigator.gpu?.requestAdapter();
     return {
       webgl: gl && ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null,

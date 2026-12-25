@@ -1,4 +1,3 @@
-import type * as SentryType from '@sentry/node';
 import * as Sentry from '@sentry/node';
 
 /**
@@ -37,10 +36,11 @@ export type Logger = {
  * Example: getSentryLogger()?.info(getSentryLogger()?.fmt`Cache miss for user: ${userId}`);
  */
 export function getSentryLogger(): {
-  logger: typeof SentryType.logger;
-  fmt: typeof SentryType.logger.fmt;
+  logger: typeof Sentry.logger;
+  fmt: typeof Sentry.logger.fmt;
 } | null {
   // Check if Sentry logger is available (Sentry must be initialized first)
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Sentry may be stubbed or not provide a logger
   if (Sentry.logger) {
     return {
       logger: Sentry.logger,

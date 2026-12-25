@@ -138,7 +138,7 @@ export function getMimeFileFormat<T extends readonly FileFormat[]>(
   mimeType: string,
   formats: T,
 ): T[number] | undefined {
-  return getFileFormatInfoFromMimeType(mimeType, formats)?.format as T[number] | undefined;
+  return getFileFormatInfoFromMimeType(mimeType, formats)?.format;
 }
 
 export function getAssetTypeFromFileFormat(fileFormat: FileFormat): Enums.AssetType | undefined {

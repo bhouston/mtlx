@@ -41,7 +41,7 @@ export const buildPath = (path: string, params: Record<string, string | number>)
   }
 
   return path.replace(paramRegex, (_match, p1) => {
-    const param = params[p1];
+    const param = params[p1] as string | number | null | undefined;
     if (param === undefined || param === null) {
       throw new Error(`Param ${p1} from path ${path} is not in the params object: ${JSON.stringify(params)}`);
     }

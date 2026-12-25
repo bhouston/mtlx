@@ -2,11 +2,12 @@ import { act, createElement, useLayoutEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type * as MaterialLoad from '../lib/material-load';
 import { useMaterialLoad } from './use-material-load';
 import { loadMaterial, MaterialLoadError, type LoadedMaterial } from '../lib/material-load';
 
 vi.mock('../lib/material-load', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../lib/material-load')>()),
+  ...(await importOriginal<typeof MaterialLoad>()),
   loadMaterial: vi.fn(),
 }));
 

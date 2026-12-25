@@ -480,13 +480,11 @@ export class MaterialViewerElement extends HTMLElement {
   }
   #publishProgress(progress: LoadingProgress): void {
     if (this.#overall === 1 && progress.totalProgress < 1) this.#overall = 0;
-    progress = { ...progress, totalProgress: Math.max(this.#overall, progress.totalProgress) };
-    this.#overall = progress.totalProgress;
-    this.#progress.update(progress.totalProgress);
-    this.setAttribute('aria-busy', String(progress.totalProgress < 1));
-    this.dispatchEvent(
-      new CustomEvent<MaterialViewerProgress>('progress', { detail: { ...this.#download, ...progress } }),
-    );
+    const next = { ...progress, totalProgress: Math.max(this.#overall, progress.totalProgress) };
+    this.#overall = next.totalProgress;
+    this.#progress.update(next.totalProgress);
+    this.setAttribute('aria-busy', String(next.totalProgress < 1));
+    this.dispatchEvent(new CustomEvent<MaterialViewerProgress>('progress', { detail: { ...this.#download, ...next } }));
   }
   #error(error: unknown, title = 'Viewer error'): void {
     this.#progress.clear();

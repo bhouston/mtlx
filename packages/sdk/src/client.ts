@@ -231,5 +231,5 @@ import { parseResultWithClient } from './lib/parseResult.js';
  * @param data - The raw response data to parse
  * @returns The parsed or type-asserted data matching the schema's inferred type
  */
-export const parseResult = <T extends z.ZodTypeAny>(client: ApiClient, schema: T, data: unknown): z.infer<T> =>
+export const parseResult = <T extends z.ZodType>(client: ApiClient, schema: T, data: unknown): z.infer<T> =>
   parseResultWithClient(client, schema, data);

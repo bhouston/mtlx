@@ -16,6 +16,7 @@ export async function createClient(deps: Pick<CliDeps, 'persistentConfig' | 'env
         secretToken: config.auth.token,
       });
     }
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- config is read from disk
     if (config.auth.type === 'session') {
       return createSessionInstance({
         host: config.host,

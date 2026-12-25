@@ -67,6 +67,7 @@ export function editorShareUrl(
 ): string {
   const url = new URL('/editor', origin);
   const state = editorSearch({ ...search, materialUrl: sourceUrl });
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- optional properties can be present with value undefined
   for (const [key, value] of Object.entries(state)) if (value !== undefined) url.searchParams.set(key, String(value));
   if (!sourceUrl) url.hash = `material=${encodeEditorSnapshot(pkg)}`;
   return url.href;

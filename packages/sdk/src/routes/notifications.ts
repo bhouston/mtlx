@@ -24,7 +24,7 @@ export type Notification = z.infer<typeof notificationSchema>;
 export const listNotificationsSortFields = ['createdAt', 'status'] as const;
 
 export const listNotificationsQuerySchema = paginationOptionalSchema
-  .merge(createSortingOptionalSchema(listNotificationsSortFields))
+  .extend(createSortingOptionalSchema(listNotificationsSortFields).shape)
   .extend({
     status: z.enum(Enums.NotificationStatus).optional().describe('Filter by status (UNREAD or READ)'),
   });

@@ -1,6 +1,5 @@
-import type { CameraSettings } from 'mtlx-viewer/settings';
+import type { CameraSettings, AnimationMode } from 'mtlx-viewer/settings';
 import { DEFAULT_VIEWER_SETTINGS, type ViewerSettings } from '@/lib/viewer-search';
-import type { AnimationMode } from 'mtlx-viewer/settings';
 import { MaterialLoadingOverlay } from './MaterialLoadingOverlay';
 import type { MaterialLoadProgress } from '@/lib/material-load';
 import { useEffect, useRef, useState } from 'react';

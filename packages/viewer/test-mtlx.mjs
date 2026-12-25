@@ -3,7 +3,7 @@ const dom = new JSDOM('');
 globalThis.DOMParser = dom.window.DOMParser;
 
 import { MaterialXLoader } from 'three/addons/loaders/MaterialXLoader.js';
-import fs from 'fs';
+import fs from 'node:fs';
 
 const loader = new MaterialXLoader();
 loader.setPath(process.argv[3] || '.');
@@ -13,6 +13,7 @@ try {
   console.log('OK', Object.keys(result));
   console.log('errors', result.errors);
   console.log('warnings', result.warnings);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- loader output is not guaranteed for bad input
   for (const [name, mat] of Object.entries(result.materials || {})) {
     console.log(name, mat.type, mat.colorNode ? 'has colorNode' : 'NO COLORNODE');
     console.log(mat.colorNode);

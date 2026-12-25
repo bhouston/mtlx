@@ -4,8 +4,8 @@ import {
   loadMaterialXPackage,
   planMaterialXPackageWrite,
   commitMaterialXPackageWrite,
-} from './node.js';
-import type { WriteMaterialXPackageOptions } from './node.js';
+} from './node-files.js';
+import type { WriteMaterialXPackageOptions } from './node-files.js';
 import {
   mergeMaterialXPackages,
   packageToEntries,

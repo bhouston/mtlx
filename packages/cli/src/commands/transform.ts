@@ -90,7 +90,7 @@ export const command = defineCommand({
       // can't match a variadic `<inputs..>` command-string token to a `.positional('inputs', …)`
       // registration, so it's typed only through the `<inputs..>` command string itself.
       const inputs = await expandInputs(argv.inputs as string[]);
-      const textureLibrary = argv.textureLibrary as string | undefined;
+      const textureLibrary = argv.textureLibrary;
       const writeOptions = { textureLibrary };
       let warnedTextureLibraryIgnored = false;
       const warnIfZip = (outputPath: string) => {

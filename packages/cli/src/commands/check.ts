@@ -52,7 +52,7 @@ export const command = defineCommand({
     const inputs = await expandInputs(argv.inputs as string[]);
     const results: CheckResult[] = [];
     for (const input of inputs) {
-      results.push(await runCheck(input, { strict: argv.strict, rules: argv.rules as MaterialXValidationRule[] }));
+      results.push(await runCheck(input, { strict: argv.strict, rules: argv.rules }));
     }
     // A single input keeps the original scalar output shape; several inputs emit an array.
     const output = results.length === 1 ? results[0] : results;

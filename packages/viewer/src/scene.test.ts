@@ -195,7 +195,7 @@ it('keeps the partial material and forwards loader errors instead of throwing', 
   scene.dispose();
 });
 
-const bytes = (text: string) => new TextEncoder().encode(text).buffer as ArrayBuffer;
+const bytes = (text: string) => new TextEncoder().encode(text).buffer;
 it('flags documents that use time or frame nodes as animated, per parse', async () => {
   const scene = await createMtlxScene(
     new THREE.PerspectiveCamera(45, 1),

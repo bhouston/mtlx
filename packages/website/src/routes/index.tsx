@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+// oxlint-disable-next-line typescript/no-deprecated -- brand icons have no replacement without a new dependency
 import { GithubIcon } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -65,6 +66,7 @@ function PackageLinks({ github, npm }: { github: string; npm?: string }) {
   return (
     <div className="mt-auto flex justify-end gap-3 pt-1 text-muted-foreground">
       <a href={github} aria-label="GitHub" className="hover:text-foreground">
+        {/* oxlint-disable-next-line typescript/no-deprecated -- see the import */}
         <GithubIcon className="size-5" aria-hidden />
       </a>
       {npm ? (

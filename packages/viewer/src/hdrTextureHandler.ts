@@ -15,7 +15,7 @@
  * roughness/normal/height inputs, not a substitute for real HDR texture support.
  */
 import { readExr, readHdr, type HdrifyImage } from 'hdrify';
-import * as THREE from 'three/webgpu';
+import type * as THREE from 'three/webgpu';
 
 const EXR_MAGIC = [0x76, 0x2f, 0x31, 0x01];
 const isExrMagic = (bytes: Uint8Array): boolean => EXR_MAGIC.every((byte, i) => bytes[i] === byte);
@@ -44,7 +44,7 @@ async function decodeToImageBitmap(manager: THREE.LoadingManager, url: string): 
 export function registerHdrTextureHandler(manager: THREE.LoadingManager): void {
   const handler: Pick<THREE.Loader, 'load'> = {
     load(url, onLoad, _onProgress, onError) {
-      void decodeToImageBitmap(manager, url).then(onLoad as (data: unknown) => void, onError);
+      void decodeToImageBitmap(manager, url).then(onLoad, onError);
     },
   };
   manager.addHandler(/\.(exr|hdr)(\?|#|$)/i, handler as THREE.Loader);

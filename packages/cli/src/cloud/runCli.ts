@@ -66,7 +66,7 @@ export async function runCli(argv: string[], deps: CliDeps): Promise<unknown> {
     .alias('v', 'version')
     .strict()
     .exitProcess(false)
-    .fail((msg, err) => {
+    .fail((msg, err: Error | undefined) => {
       // If the error is about missing subcommand, show help instead of throwing
       // This handles cases like "mtlx-ai config" or "mtlx-ai materials" without a subcommand
       if (!err) {

@@ -8,7 +8,7 @@
  * format, so VFX-authored .mtlx files that reference .tif textures don't error out per texture.
  */
 import UTIF from 'three/addons/libs/utif.module.js';
-import * as THREE from 'three/webgpu';
+import type * as THREE from 'three/webgpu';
 
 async function decodeToImageBitmap(manager: THREE.LoadingManager, url: string): Promise<ImageBitmap> {
   const response = await fetch(manager.resolveURL(url));
@@ -29,7 +29,7 @@ async function decodeToImageBitmap(manager: THREE.LoadingManager, url: string): 
 export function registerTiffTextureHandler(manager: THREE.LoadingManager): void {
   const handler: Pick<THREE.Loader, 'load'> = {
     load(url, onLoad, _onProgress, onError) {
-      void decodeToImageBitmap(manager, url).then(onLoad as (data: unknown) => void, onError);
+      void decodeToImageBitmap(manager, url).then(onLoad, onError);
     },
   };
   manager.addHandler(/\.tiff?(\?|#|$)/i, handler as THREE.Loader);

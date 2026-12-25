@@ -305,6 +305,7 @@ export class EditorSession {
     })
       .filter((issue) => issue.level === 'error')
       .map((issue) => ({
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- fallback for errors without a code
         code: issue.code ?? 'INVALID_DOCUMENT',
         message: `${issue.location}: ${issue.message}`,
         scope: issue.graph?.scope,
@@ -386,6 +387,7 @@ export class EditorSession {
       this.assertScope(scope);
       for (const [id, point] of Object.entries(positions)) {
         this.node(scope, id);
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- public API: JavaScript callers can pass a missing position
         if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y))
           throw new EditorError({
             code: 'INVALID_POSITION',
@@ -551,14 +553,12 @@ export class EditorSession {
         } = {},
       ) => {
         this.input(scope, id, input);
-        if (
-          !(
-            typeof value === 'string' ||
-            typeof value === 'boolean' ||
-            (typeof value === 'number' && Number.isFinite(value)) ||
-            (Array.isArray(value) && value.every((item) => typeof item === 'number' && Number.isFinite(item)))
-          )
-        )
+        if (!(
+          typeof value === 'string' ||
+          typeof value === 'boolean' ||
+          (typeof value === 'number' && Number.isFinite(value)) ||
+          (Array.isArray(value) && value.every((item) => typeof item === 'number' && Number.isFinite(item)))
+        ))
           throw new EditorError({
             code: 'INVALID_VALUE',
             scope,
@@ -605,6 +605,7 @@ export class EditorSession {
         } catch (error) {
           const issue = asEditorError(error, scope);
           return Object.freeze({
+            // oxlint-disable-next-line typescript/no-unnecessary-condition -- fallback for errors without a code
             code: issue.code ?? 'INVALID_DOCUMENT',
             message: issue.message,
             scope: issue.scope,

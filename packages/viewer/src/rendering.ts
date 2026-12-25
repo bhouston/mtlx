@@ -22,10 +22,9 @@ export function createViewerRendering(
   camera: THREE.PerspectiveCamera,
   initial: RenderingSettings = DEFAULT_RENDERING_SETTINGS,
 ) {
-  // r186 renamed PostProcessing and added AO contexts; @types/three still describes r180.
-  const { RenderPipeline } = THREE as unknown as { RenderPipeline: typeof THREE.PostProcessing };
+  // @types/three does not yet describe the r186 AO contexts.
   const { builtinAOContext } = TSL as unknown as { builtinAOContext: (node: THREE.Node) => THREE.Node };
-  const pipeline = new RenderPipeline(renderer);
+  const pipeline = new THREE.RenderPipeline(renderer);
   const prePass = TSL.pass(scene, camera, { samples: 0 });
   (prePass as unknown as { transparent: boolean }).transparent = false;
   prePass.setMRT(TSL.mrt({ output: TSL.normalView }));

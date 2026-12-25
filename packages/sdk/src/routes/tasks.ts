@@ -40,8 +40,8 @@ export const taskEventRunSchema = z.object({
   taskRunId: z.number().int(),
   taskId: z.number().int(),
   status: z.enum(['RUNNING', 'SUCCESS', 'FAILED']),
-  startedAt: z.string().datetime(),
-  finishedAt: z.string().datetime().nullable(),
+  startedAt: z.iso.datetime(),
+  finishedAt: z.iso.datetime().nullable(),
   duration: z.number().nullable(),
   workerName: z.string(),
   results: z.unknown().nullable().optional(),
@@ -130,8 +130,9 @@ type TaskEventHandlersMap = Partial<Record<TaskEventType, (data: unknown) => voi
 export function subscribeToTaskEvents(client: ApiClient, props: SubscribeToTaskEventsProps): TaskEventsSubscription {
   const path = buildPath(TASK_EVENTS_PATH, props.params);
   const qs = new URLSearchParams();
-  if (props.query?.sinceSequence != null) {
-    qs.set('sinceSequence', String(props.query.sinceSequence));
+  const since = props.query?.sinceSequence ?? null;
+  if (since !== null) {
+    qs.set('sinceSequence', String(since));
   }
   const pathWithQuery = qs.size > 0 ? `${path}?${qs.toString()}` : path;
   const handlers: TaskEventHandlersMap = {};
@@ -150,7 +151,7 @@ export function subscribeToTaskEvents(client: ApiClient, props: SubscribeToTaskE
 
   for (const type of Object.keys(taskEventDataSchemas) as TaskEventType[]) {
     stream.addEventListener(type, (evt: unknown) => {
-      const event = evt as { data?: unknown };
+      const event = evt as { data?: unknown } | undefined;
       const rawData = event?.data;
       if (typeof rawData !== 'string') {
         throw new Error(`Invalid task event payload for "${type}": expected string SSE data`);
@@ -203,7 +204,7 @@ export function waitForTaskCompletion(
     const sub = subscribeToTaskEvents(client, { params, query: { sinceSequence: 0 } });
     let settled = false;
 
-    if (timeoutMs != null && timeoutMs > 0) {
+    if (timeoutMs !== undefined && timeoutMs > 0) {
       const t = setTimeout(() => {
         if (settled) {
           return;
@@ -242,11 +243,11 @@ export function waitForTaskCompletion(
       if (debugTaskEvents) {
         console.log('[task-events] waitForTaskCompletion failure', {
           taskId: params.taskId,
-          error: data.run?.errors ?? null,
+          error: data.run.errors ?? null,
         });
       }
       const run = data.run;
-      const err = new Error(run?.errors ?? 'Task failed') as Error & { run?: typeof run };
+      const err = new Error(run.errors ?? 'Task failed') as Error & { run?: typeof run };
       err.run = run;
       reject(err);
     });

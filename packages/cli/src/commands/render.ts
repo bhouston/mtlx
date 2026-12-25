@@ -706,7 +706,7 @@ export const command = defineCommand({
       }
       const output = path.resolve(argv.output);
       const written: string[] = [];
-      const isDir = (await fs.stat(output).catch(() => undefined))?.isDirectory() || argv.output.endsWith('/');
+      const isDir = (await fs.stat(output).catch(() => undefined))?.isDirectory() === true || argv.output.endsWith('/');
       const format = imageFormatOf(output);
       if (!format && (shots.length > 1 || isDir)) {
         await fs.mkdir(output, { recursive: true });

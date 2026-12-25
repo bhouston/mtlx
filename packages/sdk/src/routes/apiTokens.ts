@@ -24,7 +24,7 @@ const apiTokenStringSchema = z.string().refine(
     return false;
   },
   {
-    message:
+    error:
       'Token must be empty (for SECRET tokens) or start with "st_" (SECRET) or "ft_" (FRONTEND) and be exactly 39 characters',
   },
 );
@@ -49,7 +49,7 @@ export type APIToken = z.infer<typeof apiTokenSchema>;
 export const listApiTokensSortFields = ['createdAt', 'updatedAt', 'name', 'lastUsedAt', 'usedCount'] as const;
 
 export const listApiTokensQuerySchema = paginationOptionalSchema
-  .merge(createSortingOptionalSchema(listApiTokensSortFields))
+  .extend(createSortingOptionalSchema(listApiTokensSortFields).shape)
   .extend({
     userName: userNameSchema.describe('The name of the user'),
     tokenType: z.enum(Enums.ApiTokenType).optional().describe('Filter by token type (SECRET or FRONTEND)'),

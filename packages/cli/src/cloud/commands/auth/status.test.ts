@@ -1,4 +1,4 @@
-import { createServer, type Server } from 'node:http';
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { CliDeps } from '../../lib/deps.ts';
 import { MemoryEnvVars } from '../../lib/env-vars.ts';
@@ -10,7 +10,7 @@ type AuthRequest = { path: string; authorization?: string; refreshToken?: string
 
 async function startAuthServer(): Promise<{ host: string; requests: AuthRequest[]; server: Server }> {
   const requests: AuthRequest[] = [];
-  const server = createServer(async (req, res) => {
+  const handle = async (req: IncomingMessage, res: ServerResponse) => {
     const chunks: Buffer[] = [];
     for await (const chunk of req) chunks.push(Buffer.from(chunk));
     const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString()) : {};
@@ -28,7 +28,8 @@ async function startAuthServer(): Promise<{ host: string; requests: AuthRequest[
       res.statusCode = 404;
       res.end('{}');
     }
-  });
+  };
+  const server = createServer((req, res) => void handle(req, res));
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
   if (!address || typeof address === 'string') throw new Error('Expected TCP server address');

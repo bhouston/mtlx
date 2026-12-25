@@ -18,7 +18,12 @@ export interface ParameterEditorProps {
 function useGesture() {
   const count = useRef(0);
   const id = useId();
-  return { token: () => `${id}:${count.current}`, next: () => void count.current++ };
+  return {
+    token: () => `${id}:${count.current}`,
+    next: () => {
+      count.current += 1;
+    },
+  };
 }
 /** Implementations own their layout and use ParameterLabel for consistent labels. */
 export type ParameterEditor = ComponentType<ParameterEditorProps>;
@@ -161,7 +166,7 @@ export const FloatParameterEditor: ParameterEditor = (props) => {
         className="mtlx-parameter-slider"
         type="range"
         aria-label={`${props.ariaLabel} slider`}
-        disabled={props.disabled || max <= min}
+        disabled={props.disabled === true || max <= min}
         min={min}
         max={max}
         step={integer ? 1 : 'any'}
