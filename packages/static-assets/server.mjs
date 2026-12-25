@@ -10,7 +10,9 @@ await app.register(fastifyStatic, {
   maxAge: '1y',
   immutable: true,
   // Fetched cross-origin by the website and by <material-viewer> embeds on other sites.
-  setHeaders: (reply) => reply.header('Access-Control-Allow-Origin', '*'),
+  setHeaders: (reply) => {
+    reply.header('Access-Control-Allow-Origin', '*');
+  },
 });
 const address = await app.listen({ port: Number(process.env.PORT ?? 3001) });
 console.log(`Static assets at ${address}`);

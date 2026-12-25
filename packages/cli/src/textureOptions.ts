@@ -41,7 +41,7 @@ export const PROFILES: Record<string, Profile> = {
   web: { maxImageSize: 2048, targets: [{ format: 'exr', compression: 'piz' }] },
 };
 
-export const PROFILE_NAMES = Object.keys(PROFILES) as (keyof typeof PROFILES)[];
+export const PROFILE_NAMES = Object.keys(PROFILES);
 
 /** Texture flags for `transform`; pair with `.group(TEXTURE_OPTION_KEYS, TEXTURE_OPTION_GROUP)`. */
 export const textureTransformOptions = {

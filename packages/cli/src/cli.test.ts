@@ -514,7 +514,7 @@ describe('mtlx', () => {
 
         const colorMeta = await sharp(colorPath).metadata();
         expect(colorMeta.format).toBe('webp');
-        expect(Math.max(colorMeta.width ?? 0, colorMeta.height ?? 0)).toBeLessThanOrEqual(32);
+        expect(Math.max(colorMeta.width, colorMeta.height)).toBeLessThanOrEqual(32);
 
         const xmlText = await readFile(path.join(outputDir, 'wood_grain.mtlx'), 'utf8');
         expect(xmlText).toContain('textures/wood_color.webp');
@@ -584,7 +584,7 @@ describe('mtlx', () => {
 
         const metadata = await sharp(path.join(fixture.tempDir, 'out/textures/albedo.png')).metadata();
         expect(metadata.format).toBe('png');
-        expect(Math.max(metadata.width ?? 0, metadata.height ?? 0)).toBeLessThanOrEqual(2048);
+        expect(Math.max(metadata.width, metadata.height)).toBeLessThanOrEqual(2048);
       } finally {
         await rm(fixture.tempDir, { recursive: true, force: true });
       }
@@ -624,7 +624,7 @@ describe('mtlx', () => {
         expect(result).toSucceed();
 
         const metadata = await sharp(path.join(fixture.tempDir, 'out/textures/albedo.png')).metadata();
-        expect(Math.max(metadata.width ?? 0, metadata.height ?? 0)).toBeLessThanOrEqual(64);
+        expect(Math.max(metadata.width, metadata.height)).toBeLessThanOrEqual(64);
       } finally {
         await rm(fixture.tempDir, { recursive: true, force: true });
       }

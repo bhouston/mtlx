@@ -6,11 +6,11 @@ import type * as z from 'zod';
  * @param data - The raw response data to parse
  * @returns The parsed or type-asserted data matching the schema's inferred type
  */
-export const parseResult = <T extends z.ZodTypeAny>(schema: T, data: unknown): z.infer<T> => schema.parse(data);
+export const parseResult = <T extends z.ZodType>(schema: T, data: unknown): z.infer<T> => schema.parse(data);
 
 /**
  * Legacy version that accepts a client parameter (unused, kept for backward compatibility).
  * This is used internally by client.ts to maintain the old API signature.
  */
-export const parseResultWithClient = <T extends z.ZodTypeAny>(_client: unknown, schema: T, data: unknown): z.infer<T> =>
+export const parseResultWithClient = <T extends z.ZodType>(_client: unknown, schema: T, data: unknown): z.infer<T> =>
   parseResult(schema, data);

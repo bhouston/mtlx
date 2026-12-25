@@ -1,3 +1,4 @@
+import type { TypedArray } from 'three';
 import { RenderTarget, UnsignedByteType, Vector2, Vector4 } from 'three/webgpu';
 import type { PerspectiveCamera, Scene, WebGPURenderer } from 'three/webgpu';
 import type { BackgroundKind } from './renderingSettings.js';
@@ -111,7 +112,7 @@ export async function captureScreenshot(
     outputColorSpace: renderer.outputColorSpace,
     background: scene.background,
   };
-  let pending: Promise<import('three').TypedArray>;
+  let pending: Promise<TypedArray>;
   try {
     assertCurrent();
     try {

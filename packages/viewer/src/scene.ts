@@ -170,7 +170,7 @@ async function loadShaderBall(manager: THREE.LoadingManager, shaderBall: ArrayBu
   const gltf = await new GLTFLoader(manager).parseAsync(shaderBall, '');
   const scene = gltf.scene;
   scene.traverse((node) => {
-    if ((node as THREE.Mesh).isMesh) computeTangentsIfPossible((node as THREE.Mesh).geometry);
+    if ((node as { isMesh?: boolean }).isMesh) computeTangentsIfPossible((node as THREE.Mesh).geometry);
   });
   return scene;
 }
@@ -197,7 +197,7 @@ function buildPlane(): THREE.Mesh {
 
 function applyMaterial(object: THREE.Object3D, material: THREE.Material): void {
   object.traverse((node) => {
-    if ((node as THREE.Mesh).isMesh) {
+    if ((node as { isMesh?: boolean }).isMesh) {
       (node as THREE.Mesh).material = material;
     }
   });
@@ -352,13 +352,14 @@ export async function createMtlxScene(
         release();
         return;
       }
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- re-checked: another call can add it during the await
       if (geometries[name]) {
         release();
         throw new Error(`Duplicate geometry name: ${name}`);
       }
       let meshes = 0;
       object.traverse((node) => {
-        if ((node as THREE.Mesh).isMesh) meshes++;
+        if ((node as { isMesh?: boolean }).isMesh) meshes++;
       });
       if (!meshes) {
         release();

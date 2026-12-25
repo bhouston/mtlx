@@ -70,7 +70,8 @@ export function NodeParameterEditor({
   );
   const candidates = node.candidates ?? [];
   const definition =
-    (view?.node === viewKey && candidates.find((spec) => spec.nodeDefName === view.definition)) || node.definition;
+    (view?.node === viewKey ? candidates.find((spec) => spec.nodeDefName === view.definition) : undefined) ??
+    node.definition;
   const optionLabel = (spec: MaterialXNodeSpec) => {
     const type = nodeType(spec) ?? 'unknown';
     const peers = candidates.filter((spec) => nodeType(spec) === type);

@@ -10,8 +10,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import type { MaterialViewerElement } from '../element.js';
-import type { MaterialViewerProgress } from '../element.js';
+import type { MaterialViewerElement, MaterialViewerProgress } from '../element.js';
 
 export interface MaterialViewerProps {
   /** Access the custom-element API, including toBlob(). */
@@ -52,7 +51,9 @@ export interface MaterialViewerProps {
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
+      // oxlint-disable-next-line typescript/consistent-type-imports -- a top-level import is a private name in the emitted augmentation
       'material-viewer': import('react').DetailedHTMLProps<
+        // oxlint-disable-next-line typescript/consistent-type-imports -- a top-level import is a private name in the emitted augmentation
         import('react').HTMLAttributes<MaterialViewerElement>,
         MaterialViewerElement
       > &

@@ -11,6 +11,6 @@ export default defineConfig({
   build: {
     outDir: '../docs/static/app',
     emptyOutDir: true,
-    rollupOptions: { input: fileURLToPath(new URL('./app.html', import.meta.url)) },
+    rolldownOptions: { input: fileURLToPath(new URL('./app.html', import.meta.url)) },
   },
 });

@@ -1,4 +1,5 @@
 import { assertMaterialXXmlLimits, type MaterialXReadLimits } from './limits.js';
+// oxlint-disable-next-line typescript/no-deprecated -- replacements are separate packages whose output may differ
 import { XMLBuilder, XMLParser, XMLValidator } from 'fast-xml-parser';
 import type {
   MaterialXDocument,
@@ -24,6 +25,7 @@ const orderedOptions = {
   cdataPropName: '#cdata',
 };
 const parser = new XMLParser(orderedOptions);
+// oxlint-disable-next-line typescript/no-deprecated -- see the import above
 const builder = new XMLBuilder({
   ...orderedOptions,
   format: false,
@@ -74,10 +76,10 @@ const parseNodeFromElement = (element: MaterialXElement): MaterialXNode => {
     .map((entry) => parsePort('input', entry.attributes) as MaterialXInput);
   const outputs = element.children
     .filter((entry) => entry.name === 'output')
-    .map((entry) => parsePort('output', entry.attributes) as MaterialXOutput);
+    .map((entry) => parsePort('output', entry.attributes));
   const parameters = element.children
     .filter((entry) => entry.name === 'parameter')
-    .map((entry) => parsePort('parameter', entry.attributes) as MaterialXParameter);
+    .map((entry) => parsePort('parameter', entry.attributes));
 
   return {
     category: element.name,
@@ -96,10 +98,10 @@ const parseNodeGraphFromElement = (element: MaterialXElement): MaterialXNodeGrap
     .map((entry) => parsePort('input', entry.attributes) as MaterialXInput);
   const outputs = element.children
     .filter((entry) => entry.name === 'output')
-    .map((entry) => parsePort('output', entry.attributes) as MaterialXOutput);
+    .map((entry) => parsePort('output', entry.attributes));
   const parameters = element.children
     .filter((entry) => entry.name === 'parameter')
-    .map((entry) => parsePort('parameter', entry.attributes) as MaterialXParameter);
+    .map((entry) => parsePort('parameter', entry.attributes));
   const nodes = element.children
     .filter((entry) => !PORT_TAGS.has(entry.name))
     .map((entry) => parseNodeFromElement(entry));
@@ -166,6 +168,7 @@ export const cloneMaterialXDocument = (document: ReadonlyMaterialXDocument): Mat
  */
 export const parseMaterialX = (xml: string, limits?: Partial<MaterialXReadLimits>): MaterialXDocument => {
   assertMaterialXXmlLimits(xml, limits);
+  // oxlint-disable-next-line typescript/no-deprecated -- see the import above
   const xmlValidation = XMLValidator.validate(xml);
   if (xmlValidation !== true) {
     const { line, col, msg } = xmlValidation.err;

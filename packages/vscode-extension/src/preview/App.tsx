@@ -71,6 +71,7 @@ export function PreviewApp() {
 
   useEffect(() => {
     const onMessage = (event: MessageEvent<HostMessage>) => {
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- messages arrive from outside the webview
       if ('type' in event.data && event.data.type === 'asset') {
         receiveAsset(event.data);
         return;

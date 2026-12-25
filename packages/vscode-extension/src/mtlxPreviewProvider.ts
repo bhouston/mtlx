@@ -44,6 +44,8 @@ export class MtlxPreviewProvider implements vscode.CustomReadonlyEditorProvider<
       vscode.Uri.joinPath(this._context.extensionUri, 'media', 'shaderball.glb'),
     );
     let disposed = false;
+    // A function call, so TypeScript does not assume the flag is unchanged across awaits.
+    const isDisposed = () => disposed;
     let generation = 0;
     let ready = false;
     let wasVisible = webviewPanel.visible;
@@ -153,11 +155,11 @@ export class MtlxPreviewProvider implements vscode.CustomReadonlyEditorProvider<
             const asset = list.find((entry) => entry.name === message.name);
             if (!asset) throw new Error('Unknown configured preview asset');
             const result = await loadPreviewAsset(asset, message.kind!, document.uri, assetAbort.signal);
-            if (!disposed)
+            if (!isDisposed())
               // oxlint-disable-next-line unicorn/require-post-message-target-origin
               await webviewPanel.webview.postMessage({ type: 'asset', requestId: message.requestId, ...result });
           } catch (error) {
-            if (!disposed) {
+            if (!isDisposed()) {
               const response = {
                 type: 'asset',
                 requestId: message.requestId,

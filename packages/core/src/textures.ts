@@ -145,6 +145,7 @@ const transformSdrSource = async (
 
   let pipeline = sharp(data);
   const metadata = await pipeline.metadata();
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- sharp metadata is read from untrusted image files
   const longestEdge = Math.max(metadata.width ?? 0, metadata.height ?? 0);
   const needsResize = Boolean(maxImageSize) && longestEdge > maxImageSize!;
   if (needsResize) {
@@ -160,7 +161,8 @@ const transformSdrSource = async (
     ? sharpFormatFor(targetFormat)
     : metadata.format === 'heif'
       ? 'avif'
-      : (metadata.format ?? 'png');
+      : // oxlint-disable-next-line typescript/no-unnecessary-condition -- sharp metadata is read from untrusted image files
+        (metadata.format ?? 'png');
 
   return {
     data: new Uint8Array(

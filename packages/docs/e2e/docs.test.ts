@@ -123,7 +123,7 @@ test('material-viewer guide promotes a working standalone jsDelivr embed', async
         (element) =>
           'getCameraSettings' in element &&
           typeof element.getCameraSettings === 'function' &&
-          element.getCameraSettings() != null,
+          Boolean(element.getCameraSettings()),
       );
   await expect.poll(ready, { timeout: 30_000 }).toBe(true);
   expect(await page.locator('material-viewer canvas').getAttribute('aria-label')).toBe(
@@ -164,6 +164,7 @@ test('material-viewer guide promotes a working standalone jsDelivr embed', async
     .poll(() => page.locator('html').getAttribute('data-material-viewer-loaded'), { timeout: 30_000 })
     .toBe('true');
   const hardware = await page.evaluate(async () => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is absent without WebGPU
     const adapter = await navigator.gpu?.requestAdapter();
     const gl = document.createElement('canvas').getContext('webgl2');
     const debug = gl?.getExtension('WEBGL_debug_renderer_info');

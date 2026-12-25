@@ -40,7 +40,7 @@ async function downloadText() {
   const { importMaterial } = await import('mtlx-editor/model');
   const { serializeMaterialX } = await import('mtlx-core');
   return serializeMaterialX(
-    importMaterial(new Uint8Array(await readFile((await download.path())!)), download.suggestedFilename()).document,
+    importMaterial(new Uint8Array(await readFile(await download.path())), download.suggestedFilename()).document,
   );
 }
 test('node library lists families directly and finds them by any variant name', async () => {
@@ -208,7 +208,7 @@ test('imports a ZIP, edits a nested graph, and downloads resources intact', asyn
   expect(download.suggestedFilename()).toMatch(/\.mtlx\.zip$/);
   const { importMaterial } = await import('mtlx-editor/model');
   const original = importMaterial(new Uint8Array(await readFile(path)), 'wood.mtlx.zip');
-  const edited = importMaterial(new Uint8Array(await readFile((await download.path())!)), 'wood.mtlx.zip');
+  const edited = importMaterial(new Uint8Array(await readFile(await download.path())), 'wood.mtlx.zip');
   expect(edited.resources.map((r) => [r.archivePath, r.data])).toEqual(
     original.resources.map((r) => [r.archivePath, r.data]),
   );
@@ -347,7 +347,7 @@ test('URL texture dependencies are included in ZIP downloads and failed replacem
   await page.getByRole('button', { name: 'Download', exact: true }).click();
   const download = await wait;
   const { importMaterial } = await import('mtlx-editor/model');
-  const pkg = importMaterial(new Uint8Array(await readFile((await download.path())!)), download.suggestedFilename());
+  const pkg = importMaterial(new Uint8Array(await readFile(await download.path())), download.suggestedFilename());
   expect(pkg.resources).toHaveLength(2);
   for (const resource of pkg.resources)
     expect(resource.data).toEqual(new Uint8Array(await readFile(resolve(materialPath, '..', resource.archivePath))));

@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { PerspectiveCamera, Scene, Texture, Vector2, Vector4, type WebGPURenderer } from 'three/webgpu';
+import { PerspectiveCamera, Scene, Texture, type Vector2, type Vector4, type WebGPURenderer } from 'three/webgpu';
 import { captureScreenshot, screenshotAbortable, screenshotPixels, screenshotSize } from './screenshot.js';
 
 it('uses exact output pixels and preserves aspect when one dimension is omitted', () => {

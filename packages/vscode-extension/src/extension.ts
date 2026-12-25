@@ -70,7 +70,7 @@ export function activate(context: vscode.ExtensionContext): void {
   }
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('mtlx.openPreview', async (uri: vscode.Uri) => {
+    vscode.commands.registerCommand('mtlx.openPreview', async (uri?: vscode.Uri) => {
       const resource = uri ?? vscode.window.activeTextEditor?.document.uri;
       if (!resource) {
         vscode.window.showErrorMessage('Mtlx: No file selected.');

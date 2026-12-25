@@ -23,6 +23,6 @@ export async function checkGraphTabs(page: Page) {
   expect(await node.evaluate((element) => element.style.transform)).toBe(position);
   expect((await page.locator('.mtlx-canvas').boundingBox())!.height).toBeGreaterThan(200);
   await preview.click();
-  expect(await canvas!.evaluate((element) => element === document.querySelector('canvas'))).toBe(true);
+  expect(await canvas.evaluate((element) => element === document.querySelector('canvas'))).toBe(true);
   expect(await page.locator('canvas').isVisible()).toBe(true);
 }

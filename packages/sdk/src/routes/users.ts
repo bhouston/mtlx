@@ -41,12 +41,11 @@ export type PrivateUser = z.infer<typeof privateUserSchema>;
 export const listUsersSortFields = ['createdAt', 'email', 'name', 'fullName'] as const;
 
 export const listUsersQuerySchema = paginationOptionalSchema
-  .merge(createSortingOptionalSchema(listUsersSortFields))
-  .merge(
-    z.strictObject({
-      searchText: z.string().max(256).optional(),
-    }),
-  );
+  .extend(createSortingOptionalSchema(listUsersSortFields).shape)
+  .extend({
+    searchText: z.string().max(256).optional(),
+  })
+  .strict();
 
 export type ListUserQuery = z.infer<typeof listUsersQuerySchema>;
 
@@ -229,8 +228,8 @@ export type UserSession = z.infer<typeof userSessionSchema>;
 
 export const listUserSessionsSortFields = ['createdAt', 'lastUsedAt', 'expiresAt', 'ipAddress'] as const;
 
-export const listUserSessionsQuerySchema = paginationOptionalSchema.merge(
-  createSortingOptionalSchema(listUserSessionsSortFields),
+export const listUserSessionsQuerySchema = paginationOptionalSchema.extend(
+  createSortingOptionalSchema(listUserSessionsSortFields).shape,
 );
 
 export type ListUserSessionsQuery = z.infer<typeof listUserSessionsQuerySchema>;

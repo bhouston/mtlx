@@ -2,7 +2,8 @@ import type React from 'react';
 import { ChevronDown, ChevronRight, Maximize2 } from 'lucide-react';
 import { Handle, Position, useConnection, type Node, type NodeProps } from '@xyflow/react';
 import { visibleInputs, type EditorMode, type GraphNode } from './model.js';
-import { socketColor, socketTypes } from './socket-colors.js';
+import type { socketTypes } from './socket-colors.js';
+import { socketColor } from './socket-colors.js';
 import { categoryColor } from './node-category-colors.js';
 
 export type FlowNode = Node<

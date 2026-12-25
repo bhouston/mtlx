@@ -59,8 +59,8 @@ export const createComment = async (client: ApiClient, props: CreateCommentProps
 
 export const listCommentsSortFields = ['createdAt'] as const;
 
-export const listCommentsQuerySchema = paginationOptionalSchema.merge(
-  createSortingOptionalSchema(listCommentsSortFields),
+export const listCommentsQuerySchema = paginationOptionalSchema.extend(
+  createSortingOptionalSchema(listCommentsSortFields).shape,
 );
 
 export type ListCommentQuery = z.infer<typeof listCommentsQuerySchema>;

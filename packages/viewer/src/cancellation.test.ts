@@ -1,9 +1,10 @@
 import { expect, it, vi } from 'vitest';
+import type * as Runtime from './runtime.js';
 import type { CleanupScope } from './lifecycle.js';
 import { createViewer, type ViewerOptions } from './viewer.js';
 const mock = vi.hoisted(() => ({ renderer: vi.fn() }));
 vi.mock('./runtime.js', async (original) => ({
-  ...(await original<typeof import('./runtime.js')>()),
+  ...(await original<typeof Runtime>()),
   createViewerRenderer: mock.renderer,
 }));
 it('cancels and releases a replaced preview during renderer initialization', async () => {

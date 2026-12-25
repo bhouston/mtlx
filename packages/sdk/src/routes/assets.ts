@@ -63,29 +63,26 @@ export const getAssetThumbnailParamsSchema = assetParamsSchema;
 
 export type GetAssetThumbnailParams = z.infer<typeof getAssetThumbnailParamsSchema>;
 
-export const getAssetThumbnailQuerySchema = ImageTransformOptionsSchema.merge(
-  z.strictObject({
-    redirectOnNotFound: z.url().optional().describe('The URL to redirect if the asset is not found'),
-  }),
-);
+export const getAssetThumbnailQuerySchema = ImageTransformOptionsSchema.extend({
+  redirectOnNotFound: z.url().optional().describe('The URL to redirect if the asset is not found'),
+});
 
 export type GetAssetThumbnailQuery = z.infer<typeof getAssetThumbnailQuerySchema>;
 
 export const listAssetsSortFields = ['createdAt', 'updatedAt', 'name', 'likeCount', 'shareCount'] as const;
 
 export const listAssetsQuerySchema = paginationOptionalSchema
-  .merge(createSortingOptionalSchema(listAssetsSortFields))
-  .merge(
-    z.strictObject({
-      visibility: assetVisibilitySchema.optional().describe('Filter by visibility (PUBLIC or PRIVATE)'),
-      searchText: z.string().max(256).optional().describe('Search text to filter assets by name or description'),
-      type: z.enum(Enums.AssetType).optional().describe('Filter by asset type'),
-      userName: z.string().max(100).optional().describe('Filter by username'),
-      archived: booleanPropSchema
-        .optional()
-        .describe('Filter by archived status (true for archived, false for non-archived)'),
-    }),
-  );
+  .extend(createSortingOptionalSchema(listAssetsSortFields).shape)
+  .extend({
+    visibility: assetVisibilitySchema.optional().describe('Filter by visibility (PUBLIC or PRIVATE)'),
+    searchText: z.string().max(256).optional().describe('Search text to filter assets by name or description'),
+    type: z.enum(Enums.AssetType).optional().describe('Filter by asset type'),
+    userName: z.string().max(100).optional().describe('Filter by username'),
+    archived: booleanPropSchema
+      .optional()
+      .describe('Filter by archived status (true for archived, false for non-archived)'),
+  })
+  .strict();
 
 export type ListAssetQuery = z.infer<typeof listAssetsQuerySchema>;
 

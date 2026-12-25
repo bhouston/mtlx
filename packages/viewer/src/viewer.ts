@@ -86,6 +86,8 @@ const environmentLabel = (kind: string) => IBL_OPTIONS.find((option) => option.v
 export async function createViewer(options: ViewerOptions): Promise<Viewer> {
   const { container, onLog, onStatus, onStage } = options;
   const scope = new CleanupScope();
+  // A function call, so TypeScript does not assume the flag is unchanged across awaits.
+  const isDisposed = () => scope.disposed;
   const abort = new AbortController();
   scope.own(() => abort.abort());
   options.signal?.throwIfAborted();
@@ -96,7 +98,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
   const publish = () => options.onReport?.({ ...report, failedResources: [...report.failedResources] });
   publish();
   const tracker = new LoadingTracker((progress) => {
-    if (!scope.disposed) options.onProgress?.(progress);
+    if (!isDisposed()) options.onProgress?.(progress);
   });
   const startup = tracker.start('material-load');
   let applied = {
@@ -126,8 +128,8 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
       canvas: options.canvas,
       updateStyle: !options.canvas,
     });
-    if (scope.disposed) throw new Error('Viewer disposed');
-    scope.own(() => renderer.setAnimationLoop(null));
+    if (isDisposed()) throw new Error('Viewer disposed');
+    scope.own(() => void renderer.setAnimationLoop(null));
     const backend = (renderer as unknown as { backend?: { isWebGPUBackend?: boolean } }).backend;
     onLog?.(`Renderer ready (backend: ${backend?.isWebGPUBackend ? 'WebGPU' : 'WebGL2 fallback'}).`);
     if (!options.canvas) container.replaceChildren(renderer.domElement);
@@ -180,7 +182,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
           onLog?.(`Environment ready: ${environmentLabel(kind)}.`);
         }
       } catch (error) {
-        if (scope.disposed || kind !== requestedEnvironment) return;
+        if (isDisposed() || kind !== requestedEnvironment) return;
         const text = `Environment failed to load: ${message(error)}`;
         onStatus?.({ environment: text });
         onLog?.(text);
@@ -196,7 +198,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
     startup(0.2);
     onStage?.('environment');
     await setEnvironment(applied.ibl);
-    if (scope.disposed) throw new Error('Viewer disposed');
+    if (isDisposed()) throw new Error('Viewer disposed');
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
@@ -218,14 +220,14 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
       for (const resolve of resourceWaiters.splice(0)) resolve();
     });
     manager.onStart = () => {
-      if (scope.disposed) return;
+      if (isDisposed()) return;
       resourcesPending = true;
       resourceProgress ??= tracker.start('material-load');
       report.resources = 'loading';
       publish();
     };
     manager.onLoad = () => {
-      if (scope.disposed) return;
+      if (isDisposed()) return;
       resourcesPending = false;
       resourceProgress?.(1);
       resourceProgress = undefined;
@@ -234,12 +236,12 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
       publish();
     };
     manager.onProgress = (url, loaded, total) => {
-      if (scope.disposed) return;
+      if (isDisposed()) return;
       resourceProgress?.(Math.min(0.95, loaded / total));
       onLog?.(`Loading ${url}: ${loaded}/${total}`);
     };
     manager.onError = (url) => {
-      if (scope.disposed) return;
+      if (isDisposed()) return;
       if (!report.failedResources.includes(url)) report.failedResources.push(url);
       publish();
       onLog?.(`Failed to load resource: ${url}`);
@@ -270,7 +272,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
       // An explicit orbit uses an absolute distance; resizing changes aspect only.
       if (!Object.keys(cameraSettings).length) mtlxScene.reframe();
     };
-    if (scope.disposed) throw new Error('Viewer disposed');
+    if (isDisposed()) throw new Error('Viewer disposed');
     scene.add(mtlxScene.root);
     applied.materialName = mtlxScene.activeMaterial;
     onLog?.(`Material applied (${mtlxScene.materialNames.length} available).`);
@@ -283,7 +285,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
           name,
           options
             .loadGeometry(name)
-            .then((asset) => (scope.disposed ? undefined : mtlxScene.addGeometry(name, asset.data, asset.manager)))
+            .then((asset) => (isDisposed() ? undefined : mtlxScene.addGeometry(name, asset.data, asset.manager)))
             .catch((error: unknown) => {
               geometryLoads.delete(name);
               throw error;
@@ -298,11 +300,11 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
       onStatus?.({ geometry: `Loading geometry: ${name}…` });
       try {
         await loadGeometry(name);
-        if (scope.disposed || request !== geometryGeneration) return;
+        if (isDisposed() || request !== geometryGeneration) return;
         mtlxScene.setGeometry(name);
         onStatus?.({ geometry: '' });
       } catch (error) {
-        if (scope.disposed || request !== geometryGeneration) return;
+        if (isDisposed() || request !== geometryGeneration) return;
         const text = `Geometry failed to load: ${message(error)}`;
         onStatus?.({ geometry: text });
         onLog?.(text);
@@ -311,7 +313,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
       }
     };
     await setGeometry(applied.geometry);
-    if (scope.disposed) throw new Error('Viewer disposed');
+    if (isDisposed()) throw new Error('Viewer disposed');
     applied.geometry = mtlxScene.geometry;
     if (Object.keys(cameraSettings).length) applyFraming(cameraSettings);
     const cameraChanged = () => options.onCameraChange?.(readCameraSettings(camera, controls));
@@ -320,7 +322,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
     cameraChanged();
 
     await waitForResources();
-    if (scope.disposed) throw new Error('Viewer disposed');
+    if (isDisposed()) throw new Error('Viewer disposed');
     startup(0.9);
     onStage?.('render');
     rendering.render(); // A mounted canvas alone does not prove shader compilation succeeded.
@@ -373,7 +375,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
         return playing;
       },
       setAlt(alt) {
-        if (!scope.disposed) setCanvasDescription(canvas, alt);
+        if (!isDisposed()) setCanvasDescription(canvas, alt);
       },
       setPlaying(next) {
         playing = next;
@@ -382,7 +384,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
         settingsRevision++;
         settingsPending++;
         try {
-          if (scope.disposed) return applied;
+          if (isDisposed()) return applied;
           const nextCamera = parseCameraSettings(next);
           if (cameraKey(nextCamera) !== cameraKey(cameraSettings)) {
             cameraSettings = nextCamera;
@@ -424,9 +426,9 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
           if (next.ibl !== requestedEnvironment) pending.push(setEnvironment(next.ibl));
           if (next.geometry !== mtlxScene.geometry) pending.push(setGeometry(next.geometry));
           await Promise.all(pending);
-          if (progress && !scope.disposed) {
+          if (progress && !isDisposed()) {
             await waitForResources();
-            if (!scope.disposed) {
+            if (!isDisposed()) {
               rendering.render();
               progress(1);
             }
@@ -439,7 +441,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
         }
       },
       replaceMaterial(data, fileName) {
-        if (scope.disposed) return;
+        if (isDisposed()) return;
         const generation = ++materialGeneration;
         const progress = tracker.start('material-load');
         onStage?.('material');
@@ -460,7 +462,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
         onLog?.(`Material applied (${mtlxScene.materialNames.length} available).`);
         void waitForResources()
           .then(() => {
-            if (scope.disposed) return;
+            if (isDisposed()) return;
             rendering.render();
             progress(1);
             if (generation !== materialGeneration) return;
@@ -469,7 +471,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
             onStage?.('ready');
           })
           .catch((error: unknown) => {
-            if (scope.disposed || generation !== materialGeneration) return;
+            if (isDisposed() || generation !== materialGeneration) return;
             tracker.reset();
             report.state = 'error';
             publish();
@@ -480,7 +482,7 @@ export async function createViewer(options: ViewerOptions): Promise<Viewer> {
         const source = materialGeneration;
         const revision = settingsRevision;
         const assertCurrent = () => {
-          if (scope.disposed) throw new Error('Cannot capture a disposed viewer.');
+          if (isDisposed()) throw new Error('Cannot capture a disposed viewer.');
           if (source !== materialGeneration || revision !== settingsRevision)
             throw new Error('The material or viewer settings changed during screenshot capture.');
           if (report.state === 'error' || report.failedResources.length)

@@ -27,6 +27,7 @@ function updateSentryUserContext(config: Partial<Config>): void {
     // Set basic context if authenticated but user info not yet available
     if (config.auth.type === 'session') {
       Sentry.setUser({ id: 'session', username: 'authenticated' });
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- config is read from disk
     } else if (config.auth.type === 'secretToken') {
       Sentry.setUser({ id: 'service-account', username: 'service-account' });
     }
@@ -159,39 +160,37 @@ function startCallbackServer(port: number): Promise<{ code: string; state: strin
     });
 
     // Timeout after 5 minutes
-    timeoutId = setTimeout(
-      async () => {
-        if (isClosing) {
-          return;
-        }
-        isClosing = true;
-        const currentTimeoutId = timeoutId;
-        if (currentTimeoutId) {
-          clearTimeout(currentTimeoutId);
-          timeoutId = null;
-        }
+    const onTimeout = async () => {
+      if (isClosing) {
+        return;
+      }
+      isClosing = true;
+      const currentTimeoutId = timeoutId;
+      if (currentTimeoutId) {
+        clearTimeout(currentTimeoutId);
+        timeoutId = null;
+      }
 
-        // Force close all connections (available in Node.js 18+)
-        try {
-          const closeAllConnections = (server as { closeAllConnections?: () => void }).closeAllConnections;
-          if (typeof closeAllConnections === 'function') {
-            closeAllConnections();
-          }
-        } catch {
-          // Ignore if closeAllConnections is not available
+      // Force close all connections (available in Node.js 18+)
+      try {
+        const closeAllConnections = (server as { closeAllConnections?: () => void }).closeAllConnections;
+        if (typeof closeAllConnections === 'function') {
+          closeAllConnections();
         }
+      } catch {
+        // Ignore if closeAllConnections is not available
+      }
 
-        // Wait for the server to actually close
-        await new Promise<void>((closeResolve) => {
-          server.close(() => {
-            closeResolve();
-          });
+      // Wait for the server to actually close
+      await new Promise<void>((closeResolve) => {
+        server.close(() => {
+          closeResolve();
         });
+      });
 
-        reject(new Error('Callback server timeout'));
-      },
-      5 * 60 * 1000,
-    );
+      reject(new Error('Callback server timeout'));
+    };
+    timeoutId = setTimeout(() => void onTimeout(), 5 * 60 * 1000);
   });
 }
 
@@ -322,6 +321,7 @@ export async function getAuthStatus(config: Config, deps: CliDeps): Promise<void
       userSessionToken: auth.token,
     });
     await listNotifications(sessionClient, { query: { pageSize: 1 } });
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- config is read from disk
   } else if (auth.type === 'secretToken') {
     const secretClient = createSecretTokenInstance({
       host,

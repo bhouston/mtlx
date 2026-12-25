@@ -21,6 +21,7 @@ export function viewerSettings(search: ViewerSearch): ViewerSettings {
 export function viewerShareUrl(origin: string, route: 'viewer' | 'embed', search: ViewerSearch): string {
   const url = new URL(`/${route}`, origin);
   for (const [key, value] of Object.entries(viewerSearch(search))) {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- optional properties can be present with value undefined
     if (value !== undefined) url.searchParams.set(key, String(value));
   }
   return url.href;

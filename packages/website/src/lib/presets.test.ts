@@ -44,12 +44,12 @@ describe('extractMaterialXText', () => {
       'textures/albedo.png': new Uint8Array([1, 2, 3]),
     });
 
-    expect(extractMaterialXText(zipped.buffer as ArrayBuffer)).toContain('materialx');
+    expect(extractMaterialXText(zipped.buffer)).toContain('materialx');
   });
 
   it('throws when there is no .mtlx entry', () => {
     const zipped = zipSync({ 'readme.txt': new TextEncoder().encode('hi') });
-    expect(() => extractMaterialXText(zipped.buffer as ArrayBuffer)).toThrow(/does not contain a \.mtlx/);
+    expect(() => extractMaterialXText(zipped.buffer)).toThrow(/does not contain a \.mtlx/);
   });
 });
 

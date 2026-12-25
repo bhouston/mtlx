@@ -287,7 +287,7 @@ const validElement = (e: unknown): e is MaterialXElement =>
   typeof e === 'object' &&
   e !== null &&
   typeof (e as MaterialXElement).name === 'string' &&
-  typeof (e as MaterialXElement).attributes?.name === 'string' &&
+  typeof (e as { attributes?: { name?: unknown } }).attributes?.name === 'string' &&
   Object.values((e as MaterialXElement).attributes).every((v) => typeof v === 'string') &&
   Array.isArray((e as MaterialXElement).children) &&
   (e as MaterialXElement).children.every(validElement);

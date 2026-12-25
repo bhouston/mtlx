@@ -259,7 +259,7 @@ function Graph({
     );
   };
   const onConnectEnd = (event: MouseEvent | TouchEvent, state: FinalConnectionState) => {
-    if (state.isValid || state.toNode || !state.fromNode || !state.fromHandle) return;
+    if (state.isValid || state.toNode || !state.fromNode) return;
     const point = 'clientX' in event ? event : event.changedTouches[0];
     if (!point) return;
     const side = state.fromHandle.type === 'source' ? 'output' : 'input';
