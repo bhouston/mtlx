@@ -25,5 +25,5 @@ overrides:
   serialize-javascript: ^7.0.3
   source-map-js: ^1.2.2
   tinypool: ^2.1.2
-  vite: 8.3.5
+  vite: 8.4.5
   '@azure/msal-node': ^7.1.0

@@ -551,14 +551,12 @@ export class EditorSession {
         } = {},
       ) => {
         this.input(scope, id, input);
-        if (
-          !(
-            typeof value === 'string' ||
-            typeof value === 'boolean' ||
-            (typeof value === 'number' && Number.isFinite(value)) ||
-            (Array.isArray(value) && value.every((item) => typeof item === 'number' && Number.isFinite(item)))
-          )
-        )
+        if (!(
+          typeof value === 'string' ||
+          typeof value === 'boolean' ||
+          (typeof value === 'number' && Number.isFinite(value)) ||
+          (Array.isArray(value) && value.every((item) => typeof item === 'number' && Number.isFinite(item)))
+        ))
           throw new EditorError({
             code: 'INVALID_VALUE',
             scope,
