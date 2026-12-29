@@ -19,6 +19,8 @@ minimumReleaseAgeExclude:
   - '@vitest/mocker'
   - '@vitest/spy'
   - vitest
+  - axios-eventsource@0.2.5
+  - hdrify-icc@2.2.1
 # One vite for the whole workspace: when the website's plugins resolved a newer vite than its
 # `vite` binary, TanStack Start's dev SSR handler never registered and every route returned 404.
 overrides:
