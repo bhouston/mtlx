@@ -259,11 +259,11 @@ importers:
         specifier: ^3.3.3
         version: 3.3.3
       hdrify:
-        specifier: ^1.1.4
-        version: 1.1.4
+        specifier: ^2.2.1
+        version: 2.2.1
       humanize-units:
-        specifier: ^2.0.4
-        version: 2.0.4
+        specifier: ^2.1.1
+        version: 2.1.1
       js-yaml:
         specifier: ^4.1.1
         version: 4.3.2
@@ -298,8 +298,8 @@ importers:
         specifier: ^18.0.0
         version: 18.1.0
       yargs-file-commands:
-        specifier: ^2.1.0
-        version: 2.1.0(yargs@18.1.0)
+        specifier: ^2.1.2
+        version: 2.1.2(yargs@18.1.0)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -344,8 +344,8 @@ importers:
         specifier: ^0.8.3
         version: 0.8.3
       hdrify:
-        specifier: ^1.1.4
-        version: 1.1.4
+        specifier: ^2.2.1
+        version: 2.2.1
       sharp:
         specifier: ^0.35.5
         version: 0.35.5(@types/node@22.20.5)
@@ -464,8 +464,8 @@ importers:
         specifier: ^1.21.0
         version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       axios-eventsource:
-        specifier: ^0.2.1
-        version: 0.2.4(axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(zod@4.6.7)
+        specifier: ^0.2.5
+        version: 0.2.5(axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(zod@4.6.7)
       source-map-support:
         specifier: ~0.5.21
         version: 0.5.21
@@ -498,11 +498,11 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       hdrify:
-        specifier: ^1.1.4
-        version: 1.1.4
+        specifier: ^2.2.1
+        version: 2.2.1
       humanize-units:
-        specifier: ^2.0.4
-        version: 2.0.4
+        specifier: ^2.1.1
+        version: 2.1.1
       lucide-react:
         specifier: ^0.544.0
         version: 0.544.0(react@19.3.1)
@@ -647,8 +647,8 @@ importers:
         specifier: ^2.0.8
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tanstack-router-ga4:
-        specifier: ^1.6.0
-        version: 1.6.0(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^1.6.5
+        version: 1.6.5(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       three:
         specifier: ^0.187.0
         version: 0.187.0
@@ -6133,9 +6133,9 @@ packages:
   avvio@9.3.0:
     resolution: {integrity: sha512-g2tQ7LE7oOSqDfwEm3M+ZCMTJc7KiZCdJ4UwyZJb5ckTKyYu50OYmvv0mCFXPuYXoM4zkSt8zM9XQ9KCvxA74A==}
 
-  axios-eventsource@0.2.4:
-    resolution: {integrity: sha512-bp7oAzXSauSTMWPhnyb2nriteVV2MZ1M97+bzHHAfAXWV+YiXH+NcEUuGVudPw4XUV8S025KLHhIQq+ack8haQ==}
-    engines: {node: '>=20.0.0'}
+  axios-eventsource@0.2.5:
+    resolution: {integrity: sha512-nVnhwHu2b5Cy37wskYPn1lLrHa1R9gdOXBiyvqJ4T+IeMXgxNG70hXpAvOGOTqVF/Y6y64bLZWXXStt9COmLFA==}
+    engines: {node: '>=22'}
     peerDependencies:
       axios: '>=1'
       zod: '>=4'
@@ -7429,6 +7429,10 @@ packages:
     resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
     engines: {node: '>=18.0.0'}
 
+  eventsource-parser@3.1.2:
+    resolution: {integrity: sha512-/5t4SYyW9BKNYLq0xUpyZlEILwcKHo60oz4fQWIUuLiWuP1rCOfEj+yKX2Yby2dgwFW+Uz3mGPN+VUKIXq+FYA==}
+    engines: {node: '>=18.0.0'}
+
   eventsource@3.0.7:
     resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
     engines: {node: '>=18.0.0'}
@@ -7865,9 +7869,12 @@ packages:
   hastscript@9.0.3:
     resolution: {integrity: sha512-1ALZXSmCGmW3h8AMz4R4+QKSKFi7sNgXLVwmwB8FYVtl1CwQ3WDkSAEY/d5tp1g/vbQgq2s1WlHgfO3jbw1TsA==}
 
-  hdrify@1.1.4:
-    resolution: {integrity: sha512-aRVPVwV63yNG18ZqR/5bUlhUoUOiAyobmVzxwV7xTwJmKwIiLqLz+RE3pzTH9DX0IUUnKTpVgGGRhIhAtNGNdg==}
-    engines: {node: '>=24.0.0'}
+  hdrify-icc@2.2.1:
+    resolution: {integrity: sha512-063Z4kdBTSpbeEPSAxFJPkgP2VK6R8vH+dLgoi3PGX+kaZTyy0ObO52koTLFRRQoDo4Vs5FajmD7qSB+h71WaA==}
+
+  hdrify@2.2.1:
+    resolution: {integrity: sha512-mtRfePliAQ6OmfQHMG/E5R6HIXTOe/piwwPBv9y4msFdqYvF1uKA3zXEiXw0iJXrwYRzndVn2GBRWFG83QPdjQ==}
+    engines: {node: '>=22'}
 
   he@1.2.0:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
@@ -8030,9 +8037,9 @@ packages:
     resolution: {integrity: sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ==}
     engines: {node: '>=18.18.0'}
 
-  humanize-units@2.0.4:
-    resolution: {integrity: sha512-QLc2sc/IC8HSrum31dyoGlsnaZpyIWlqCb7KVutIkoHeR2IFQTVUlouA6YJ7C5qD/gKMtAp99yhg8eFXtYPROA==}
-    engines: {node: '>=18'}
+  humanize-units@2.1.1:
+    resolution: {integrity: sha512-+VyCHUHq+BR3qFgt1An4J6PhlZiyJaSnWiF1teLZ7l4Mj6KlhPVwzD08NZ8/8GcoKK0p3Q+Eotsr5rAsos307Q==}
+    engines: {node: '>=22'}
 
   husky@9.1.7:
     resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
@@ -11195,8 +11202,9 @@ packages:
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
-  tanstack-router-ga4@1.6.0:
-    resolution: {integrity: sha512-H9SUSFvDtDH68CNmwKISeVASPKr2DmKFs3ZlfFrmWrjFLDbujMbJxhJHaSHdKcY8dFTP8qoWJSIGP0jBa6vr6Q==}
+  tanstack-router-ga4@1.6.5:
+    resolution: {integrity: sha512-Zfm3/e0zv8TAFl2yJKujJgemAbsb/bjF8PWgsk4QqECUsvOquMR29y/+0mfUmlbCH/Z8Lz29SXcaPFA1QAvrDw==}
+    engines: {node: '>=22'}
     peerDependencies:
       '@tanstack/react-router': '>=1'
       react: '>=18'
@@ -12200,9 +12208,9 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  yargs-file-commands@2.1.0:
-    resolution: {integrity: sha512-4ips0PL6c2epNK/dF6H+YNDtbdursTpG84ovw73xJFaeaiJgOwFN7awC8WuPcvqo8MCDAy9ztSub61C2tnaUYA==}
-    engines: {node: '>=22.0.0'}
+  yargs-file-commands@2.1.2:
+    resolution: {integrity: sha512-qEur7XeUt2F0UAuKsEaLu4WFx2h+EiCT8XJjNnpbK4MzhbSjO1JN8RRQItGK2MZnmKxVbY2mDs9EvD3LfzL7Sg==}
+    engines: {node: '>=22'}
     peerDependencies:
       yargs: ^18.0.0
 
@@ -18798,10 +18806,10 @@ snapshots:
       '@fastify/error': 4.2.0
       fastq: 1.20.3
 
-  axios-eventsource@0.2.4(axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(zod@4.6.7):
+  axios-eventsource@0.2.5(axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(zod@4.6.7):
     dependencies:
       axios: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      eventsource-parser: 3.1.1
+      eventsource-parser: 3.1.2
       zod: 4.6.7
 
   axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
@@ -20136,6 +20144,8 @@ snapshots:
 
   eventsource-parser@3.1.1: {}
 
+  eventsource-parser@3.1.2: {}
+
   eventsource@3.0.7:
     dependencies:
       eventsource-parser: 3.1.1
@@ -20795,10 +20805,13 @@ snapshots:
       property-information: 7.2.0
       space-separated-tokens: 2.0.2
 
-  hdrify@1.1.4:
+  hdrify-icc@2.2.1: {}
+
+  hdrify@2.2.1:
     dependencies:
       buffer: 6.0.3
       fflate: 0.8.3
+      hdrify-icc: 2.2.1
       jpeg-js: 0.4.4
 
   he@1.2.0: {}
@@ -21004,7 +21017,7 @@ snapshots:
 
   human-signals@8.0.1: {}
 
-  humanize-units@2.0.4: {}
+  humanize-units@2.1.1: {}
 
   husky@9.1.7: {}
 
@@ -24693,7 +24706,7 @@ snapshots:
 
   tailwindcss@4.3.5: {}
 
-  tanstack-router-ga4@1.6.0(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  tanstack-router-ga4@1.6.5(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@tanstack/react-router': 1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
@@ -25627,7 +25640,7 @@ snapshots:
 
   yaml@2.9.0: {}
 
-  yargs-file-commands@2.1.0(yargs@18.1.0):
+  yargs-file-commands@2.1.2(yargs@18.1.0):
     dependencies:
       yargs: 18.1.0
 
